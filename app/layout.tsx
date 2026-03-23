@@ -14,12 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mayur - WordPress Developer | Web Design",
+  title: "Mayur - Full Stack Developer | Web Design",
   description:
-    "Mayur's portfolio - WordPress Developer specializing in custom WordPress themes, PHP, MySQL, and responsive web design. Building beautiful, high-performing WordPress websites.",
+    "Mayur's portfolio - Full Stack Developer specializing in custom web applications, PHP, MySQL, and responsive web design. Building beautiful, high-performing websites.",
   keywords: [
-    "WordPress Developer",
-    "WordPress",
+    "Full Stack Developer",
+    "Web Development",
     "PHP",
     "MySQL",
     "Web Design",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Mayur" }],
   openGraph: {
-    title: "Mayur - WordPress Developer",
+    title: "Mayur - Full Stack Developer",
     description:
-      "Mayur's portfolio - WordPress Developer specializing in custom WordPress themes, PHP, MySQL, and responsive web design.",
+      "Mayur's portfolio - Full Stack Developer specializing in custom web applications, PHP, MySQL, and responsive web design.",
     type: "website",
     locale: "en_US",
   },

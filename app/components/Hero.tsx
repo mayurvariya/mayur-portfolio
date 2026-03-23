@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import Image from "next/image";
 
 export default function Hero() {
   const [isHovering, setIsHovering] = useState(false);
@@ -55,7 +56,7 @@ export default function Hero() {
               <br />
               <span className="gradient-text font-extrabold">Mayur Variya</span>,
               <br />
-              WordPress Developer
+              Full Stack Developer
             </motion.h1>
             
             <motion.p
@@ -91,7 +92,7 @@ export default function Hero() {
           
           {/* Hero Image Section */}
           <motion.div
-            className="lg:col-span-5 relative group"
+            className="lg:col-span-5 relative group h-96 sm:h-[500px] md:h-[600px] lg:h-[700px]"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.3, type: "spring", stiffness: 80 }}
@@ -100,16 +101,15 @@ export default function Hero() {
             <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-cyan-600/10 rounded-3xl blur-3xl group-hover:from-blue-600/30 group-hover:to-cyan-600/20 transition-all duration-500"></div>
             
             {/* Image Container */}
-            <div className="relative aspect-square rounded-2xl overflow-hidden border border-slate-700/40 bg-gradient-to-br from-slate-900/80 to-slate-800/80 backdrop-blur-sm shadow-2xl">
-              <div className="w-full h-full flex items-center justify-center">
-                <motion.div
-                  animate={{ y: [0, -20, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="text-8xl sm:text-9xl opacity-80"
-                >
-                  💻
-                </motion.div>
-              </div>
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-slate-700/40 bg-gradient-to-br from-slate-900/80 to-slate-800/80 backdrop-blur-sm shadow-2xl">
+              <Image
+                src="/Mayur.png"
+                alt="Mayur Variya - Professional Portrait"
+                fill
+                className="object-cover w-full h-full"
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
               
               {/* Inner glow effect */}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none"></div>
@@ -117,7 +117,7 @@ export default function Hero() {
             
             {/* Experience Stats Card */}
             <motion.div
-              className="absolute -bottom-8 -left-8 bg-slate-900/90 backdrop-blur-xl p-6 rounded-2xl border border-slate-700/60 hidden md:block shadow-2xl"
+              className="absolute -bottom-6 -left-6 bg-slate-900/90 backdrop-blur-xl p-6 rounded-2xl border border-slate-700/60 hidden md:block shadow-2xl z-20"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}

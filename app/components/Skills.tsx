@@ -20,7 +20,8 @@ const skillCategories: SkillCategory[] = [
     icon: "🎨",
     color: "from-blue-500 to-cyan-500",
     skills: [
-      { name: "React / Next.js", percentage: 85 },
+      { name: "React.js", percentage: 75 },
+      { name: "Next.js", percentage: 85 },
       { name: "Tailwind CSS", percentage: 95 },
     ],
   },
@@ -31,6 +32,7 @@ const skillCategories: SkillCategory[] = [
     skills: [
       { name: "WordPress", percentage: 90 },
       { name: "ACF / PHP", percentage: 80 },
+      { name: "Theme Development", percentage: 75 },
     ],
   },
   {
@@ -39,7 +41,8 @@ const skillCategories: SkillCategory[] = [
     color: "from-purple-500 to-pink-500",
     skills: [
       { name: "Node.js", percentage: 70 },
-      { name: "MySQL", percentage: 75 },
+      { name: "MySQL", percentage: 85 },
+      { name: "REST APIs", percentage: 75 },
     ],
   },
   {
@@ -47,8 +50,9 @@ const skillCategories: SkillCategory[] = [
     icon: "🛠️",
     color: "from-green-500 to-emerald-500",
     skills: [
-      { name: "Figma", percentage: 85 },
-      { name: "Git / Docker", percentage: 80 },
+      { name: "Git", percentage: 80 },
+      { name: "NPM", percentage: 85 },
+      { name: "Responsive Design", percentage: 80 },
     ],
   },
 ];
