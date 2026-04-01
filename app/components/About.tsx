@@ -84,7 +84,7 @@ export default function About() {
           </motion.div>
           
           {/* Right Column */}
-          <motion.div variants={itemVariants} className="flex flex-col justify-start pt-8 lg:pt-0">
+          <motion.div variants={itemVariants} className="flex flex-col justify-start pt-8 lg:pt-0 space-y-6 lg:space-y-8">
             {/* Core Philosophy Card */}
             <motion.div
               className="relative group"
@@ -107,6 +107,32 @@ export default function About() {
                 {/* Quote */}
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed italic font-light">
                   "Design is not just what it looks like and feels like. Design is how it works. My goal is to build digital products that are as robust as they are beautiful."
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Full Stack Expertise Card */}
+            <motion.div
+              className="relative group"
+              whileHover={{ y: -6 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-cyan-600/10 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              
+              <div className="relative p-8 sm:p-10 rounded-3xl border border-slate-700/40 bg-gradient-to-br from-slate-900/60 to-slate-900/30 backdrop-blur-xl hover:border-blue-500/30 transition-all duration-300">
+                {/* Header */}
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <span className="text-xs">💻</span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                    Full Stack Expertise
+                  </h3>
+                </div>
+                
+                {/* Description */}
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed italic font-light">
+                  "From pixel-perfect frontends to resilient backend architectures, I thrive on building end-to-end solutions. Bridging the gap between sleek user interfaces and powerful server-side logic is where I excel."
                 </p>
               </div>
             </motion.div>

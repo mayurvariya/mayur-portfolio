@@ -98,10 +98,10 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.3, type: "spring", stiffness: 80 }}
           >
             {/* Glow Background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-cyan-600/10 rounded-3xl blur-3xl group-hover:from-blue-600/30 group-hover:to-cyan-600/20 transition-all duration-500"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-cyan-600/10 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 group-hover:from-blue-600/30 group-hover:to-cyan-600/20 transition-opacity duration-500"></div>
             
             {/* Image Container */}
-            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-slate-700/40 bg-gradient-to-br from-slate-900/80 to-slate-800/80 backdrop-blur-sm shadow-2xl">
+            <div className="relative p-8 sm:p-10 w-full h-full overflow-hidden rounded-3xl border border-slate-700/40 bg-gradient-to-br from-slate-900/60 to-slate-900/30 backdrop-blur-xl hover:border-blue-500/30 transition-all duration-300">
               <Image
                 src="/Mayur.png"
                 alt="Mayur Variya - Professional Portrait"
