@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface FormData {
   name: string;
@@ -16,6 +16,20 @@ export default function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState(false);
+
+  // Math Captcha state
+  const [captcha, setCaptcha] = useState({ num1: 0, num2: 0 });
+  const [captchaAnswer, setCaptchaAnswer] = useState("");
+  const [captchaError, setCaptchaError] = useState(false);
+
+  useEffect(() => {
+    setCaptcha({
+      num1: Math.floor(Math.random() * 10) + 1,
+      num2: Math.floor(Math.random() * 10) + 1,
+    });
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -47,16 +61,57 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // In a real app, you would send this data to a server
-    console.log("Form submitted:", formData);
-    setSubmitted(true);
-    setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setSubmitted(false), 3000);
+    
+    // Check if the math CAPTCHA is correct
+    if (parseInt(captchaAnswer) !== captcha.num1 + captcha.num2) {
+      setCaptchaError(true);
+      return;
+    }
+    
+    setCaptchaError(false);
+    setIsSubmitting(true);
+    setError(false);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          // TODO: Replace with your Web3Forms access key
+          access_key: "e15ba79e-8c27-4510-af73-e33de08d2762",
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", message: "" });
+        setCaptchaAnswer(""); 
+        setCaptcha({
+          num1: Math.floor(Math.random() * 10) + 1,
+          num2: Math.floor(Math.random() * 10) + 1,
+        }); // Generate new question securely
+        setTimeout(() => setSubmitted(false), 3000);
+      } else {
+        setError(true);
+        console.error("Web3Forms Error:", result);
+      }
+    } catch (err) {
+      setError(true);
+      console.error("Submission Error:", err);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
-
-
 
   return (
     <section className="py-24" id="contact">
@@ -71,7 +126,7 @@ export default function Contact() {
           {/* Contact Form */}
           <motion.div variants={itemVariants} className="bg-slate-900/50 p-10 rounded-3xl border border-slate-700/30">
             <h2 className="text-3xl font-extrabold text-white mb-8 tracking-tight">
-              Let's <span className="text-cyan-400">Talk</span>
+              Have a project in mind? <br /><span className="text-cyan-400 text-lg">Let’s build something amazing together.</span>
             </h2>
             <motion.form
               onSubmit={handleSubmit}
@@ -88,7 +143,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  placeholder="John Doe"
+                  placeholder="Enter your full name"
                   className="w-full bg-slate-800/50 border-none rounded-lg p-4 focus:ring-2 focus:ring-blue-500/50 text-white placeholder:text-slate-500 transition-all"
                   whileFocus={{ scale: 1.02 }}
                 />
@@ -104,7 +159,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  placeholder="hello@domain.com"
+                  placeholder="hello@gmail.com"
                   className="w-full bg-slate-800/50 border-none rounded-lg p-4 focus:ring-2 focus:ring-blue-500/50 text-white placeholder:text-slate-500 transition-all"
                   whileFocus={{ scale: 1.02 }}
                 />
@@ -126,26 +181,57 @@ export default function Contact() {
                 />
               </motion.div>
 
+              {/* Security Captcha Field */}
+              <motion.div variants={itemVariants} className="space-y-2">
+                <label htmlFor="captcha" className="text-slate-300 text-sm font-medium">
+                  What is {captcha.num1} + {captcha.num2}?
+                </label>
+                <div className="relative">
+                  <motion.input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    id="captcha"
+                    value={captchaAnswer}
+                    onChange={(e) => {
+                      setCaptchaAnswer(e.target.value);
+                      setCaptchaError(false);
+                    }}
+                    required
+                    placeholder="Enter the sum"
+                    className={`w-full bg-slate-800/50 border ${captchaError ? 'border-red-500/50 focus:ring-red-500/50' : 'border-none focus:ring-blue-500/50'} rounded-lg p-4 focus:ring-2 text-white placeholder:text-slate-500 transition-all`}
+                    whileFocus={{ scale: 1.02 }}
+                  />
+                  {captchaError && (
+                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-red-400 text-sm font-medium">
+                      Incorrect
+                    </span>
+                  )}
+                </div>
+              </motion.div>
+
               {/* Submit Button */}
               <motion.button
                 type="submit"
-                className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold py-4 rounded-xl hover:scale-[1.02] transition-transform active:scale-95"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.95 }}
+                disabled={isSubmitting}
+                className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold py-4 rounded-xl hover:scale-[1.02] transition-transform active:scale-95 disabled:opacity-70 disabled:hover:scale-100 disabled:cursor-not-allowed"
+                whileHover={!isSubmitting ? { scale: 1.02 } : {}}
+                whileTap={!isSubmitting ? { scale: 0.95 } : {}}
               >
-                Send Message
+                {isSubmitting ? "Sending..." : "Send Message"}
               </motion.button>
 
-              {/* Success Message */}
+              {/* Forms Status Message */}
               <motion.div
                 animate={{
-                  opacity: submitted ? 1 : 0,
-                  y: submitted ? 0 : -10,
+                  opacity: submitted || error ? 1 : 0,
+                  y: submitted || error ? 0 : -10,
                 }}
                 transition={{ duration: 0.3 }}
-                className="text-center text-green-400 text-sm"
+                className={`text-center text-sm ${error ? "text-red-400" : "text-green-400"}`}
               >
                 {submitted && "✓ Message sent successfully!"}
+                {error && "✗ Failed to send message. Please try again."}
               </motion.div>
             </motion.form>
           </motion.div>

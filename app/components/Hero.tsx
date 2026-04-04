@@ -50,7 +50,7 @@ export default function Hero() {
             
             <motion.h1
               variants={itemVariants}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-12"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8"
             >
               Hi, I'm 
               <br />
@@ -61,9 +61,15 @@ export default function Hero() {
             
             <motion.p
               variants={itemVariants}
-              className="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mb-12 leading-relaxed font-light"
+              className="text-slate-300 text-base sm:text-lg md:text-lg max-w-2xl mb-8 leading-relaxed font-light"
             >
-              I engineer high-performance digital experiences combining the flexibility of WordPress with the precision of modern frontend architecture. Specialist in custom theme development, headless CMS solutions, and optimization for scale.
+              I build fast, scalable, and SEO-optimized web applications using React, Next.js, Node.js, and modern CMS platforms like WordPress and Shopify.
+            </motion.p>
+            <motion.p
+              variants={itemVariants}
+              className="text-slate-300 text-base sm:text-lg md:text-lg max-w-2xl mb-8 leading-relaxed font-light"
+            >
+              Helping startups & businesses turn ideas into impactful digital products.
             </motion.p>
             
             <motion.div
@@ -123,7 +129,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.6 }}
               whileHover={{ y: -4 }}
             >
-              <span className="text-cyan-400 text-4xl font-black block leading-none">1.5+</span>
+              <span className="text-cyan-400 text-4xl font-black block leading-none">2.5+</span>
               <span className="text-slate-400 text-xs uppercase tracking-widest font-semibold mt-2">Years Experience</span>
             </motion.div>
           </motion.div>
