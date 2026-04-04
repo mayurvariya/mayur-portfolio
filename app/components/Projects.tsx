@@ -70,7 +70,7 @@ export default function Projects() {
     <section className="relative py-32 px-6 sm:px-8" id="projects">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-600/5 to-transparent pointer-events-none"></div>
-      
+
       <div className="relative w-full max-w-7xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -115,21 +115,22 @@ export default function Projects() {
             >
               {/* Image Container */}
               <div className="relative h-52 bg-gradient-to-br from-blue-900/40 to-cyan-900/30 overflow-hidden flex items-center justify-center">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={150}
-                  height={150}
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                  priority={project.id === 1}
-                />
-
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: hoveredId === project.id ? 1 : 0 }}
-                  transition={{ duration: 0.3 }}
-                />
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full h-full flex items-center justify-center p-6 z-10 relative"
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    width={180}
+                    height={180}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    priority={project.id === 1}
+                  />
+                </a>
               </div>
 
               {/* Content Section */}
@@ -142,9 +143,17 @@ export default function Projects() {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg sm:text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
-                  {project.title}
-                </h3>
+                <motion.a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-400 text-xs font-bold uppercase flex items-center gap-2 hover:text-blue-300 transition-colors hover:gap-3"
+                  whileHover={{ x: 3 }}
+                >
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
+                    {project.title}
+                  </h3>
+                </motion.a>
 
                 {/* Description */}
                 <p className="text-slate-400 text-sm mb-6 line-clamp-2 leading-relaxed">
